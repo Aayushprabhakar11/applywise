@@ -5,6 +5,9 @@ export function notFound(req, res) {
 export function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
 
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Request body must be valid JSON.' });
+  }
   if (error.name === 'ValidationError') {
     return res.status(400).json({ message: 'Please check the submitted information.' });
   }

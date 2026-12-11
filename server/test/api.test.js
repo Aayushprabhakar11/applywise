@@ -104,6 +104,18 @@ test('registers, authenticates, scopes, and manages applications', async () => {
 });
 
 test('rejects invalid registration and application data', async () => {
+  const malformedJson = await request(app)
+    .post('/api/auth/register')
+    .set('Content-Type', 'application/json')
+    .send('{');
+  assert.equal(malformedJson.status, 400);
+
+  const nullBody = await request(app)
+    .post('/api/auth/register')
+    .set('Content-Type', 'application/json')
+    .send('null');
+  assert.equal(nullBody.status, 400);
+
   const registration = await request(app).post('/api/auth/register').send({
     name: 'A',
     email: 'not-an-email',

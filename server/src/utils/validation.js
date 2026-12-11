@@ -5,6 +5,12 @@ const allowedApplicationFields = ['company', 'role', 'status', 'deadline', 'note
 
 export function validateCredentials(body, { registration = false } = {}) {
   const errors = [];
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return {
+      errors: ['Provide a valid credentials object.'],
+      value: { name: '', email: '', password: '' },
+    };
+  }
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const password = typeof body.password === 'string' ? body.password : '';
