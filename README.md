@@ -47,7 +47,7 @@ server/test/                 API integration tests
 
 ## Setup
 
-1. Copy `.env.example` to `.env` in the project root. Both Vite and the API load this root-level file.
+1. Copy `.env.example` to `.env` in the project root. In PowerShell, run `Copy-Item .env.example .env`. Both Vite and the API load this root-level file. `.env` is intentionally excluded from Git because it can contain secrets; create your own local copy rather than expecting it in a clone.
 2. Set `MONGODB_URI` to your local MongoDB URL or Atlas connection string.
 3. Replace `JWT_SECRET` with a long, unique random value. Do not commit `.env`.
 4. Install each package set:
@@ -65,6 +65,8 @@ server/test/                 API integration tests
    ```
 
 6. Open [http://localhost:5173](http://localhost:5173), create an account, and add an application. The API health check is at [http://localhost:5000/api/health](http://localhost:5000/api/health).
+
+If the browser displays “Failed to fetch,” make sure the API is running and the health check responds. `CLIENT_ORIGIN` must exactly match the frontend address in the browser; use `http://localhost:5173` with the default setup and do not mix `localhost` with `127.0.0.1`.
 
 For production, build the frontend with `npm run build` and start the API with `npm start`. Configure the frontend's `VITE_API_URL`, the server's `CLIENT_ORIGIN`, and both services' environment variables for your deployment host.
 
