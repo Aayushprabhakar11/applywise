@@ -100,7 +100,7 @@ This screenshot was captured from the running app with a temporary in-memory dat
 
 ## AI development experience — Code0
 
-Code0 is part of the assessment requirements. **This implementation session did not include a verified Code0 chat or AI-assisted coding interaction**, so no Code0 contribution is claimed below. The extension was present in the local VS Code extensions folder, but this session had no interactive VS Code control or authenticated Code0 session. Before submission, use Code0 in VS Code for 3–5 concrete tasks, independently verify each result, and record the real prompts and outcomes in [`CODE0_LOG.md`](./CODE0_LOG.md). Do not present the work in this repository as Code0-assisted until those activities have actually happened.
+Code0 is part of the assessment requirements. **This implementation session did not include a verified Code0 chat or AI-assisted coding interaction**, so no Code0 contribution is claimed below. After Code0 reported that the Copilot CLI was missing, the official `@github/copilot` CLI was installed and `copilot --version` was verified as `1.0.125`; Code0 itself could not be retried because interactive VS Code control was unavailable in this session. Before submission, reload VS Code, confirm Code0 can start the CLI and sign in if prompted, then use Code0 for 3–5 concrete tasks, independently verify each result, and record the real prompts and outcomes in [`CODE0_LOG.md`](./CODE0_LOG.md). Do not present the work in this repository as Code0-assisted until those activities have actually happened.
 
 ## Known limitations
 
