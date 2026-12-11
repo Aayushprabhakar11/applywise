@@ -100,7 +100,7 @@ This screenshot was captured from the running app with a temporary in-memory dat
 
 ## AI development experience — Code0
 
-Code0 is part of the assessment requirements. **This implementation session did not include a verified Code0 chat or AI-assisted coding interaction**, so no Code0 contribution is claimed below. After Code0 reported that the Copilot CLI was missing, the official `@github/copilot` CLI was installed and `copilot --version` was verified as `1.0.125`; Code0 itself could not be retried because interactive VS Code control was unavailable in this session. Before submission, reload VS Code, confirm Code0 can start the CLI and sign in if prompted, then use Code0 for 3–5 concrete tasks, independently verify each result, and record the real prompts and outcomes in [`CODE0_LOG.md`](./CODE0_LOG.md). Do not present the work in this repository as Code0-assisted until those activities have actually happened.
+The public repository is [github.com/Aayushprabhakar11/applywise](https://github.com/Aayushprabhakar11/applywise). Code0 is part of the assessment requirements, but **no Code0 chat or AI-assisted coding activity has been verified for this project**, so none is claimed. The installed Code0 extension version expects Copilot CLI `1.0.123` (protocol 4); the global `@github/copilot` npm package is pinned to `1.0.123`. Its auto-update can run CLI `1.0.125` instead; setting `COPILOT_AUTO_UPDATE=false` was verified to run the pinned version. A `copilot login --device-code` attempt requested browser authorization and was stopped before authorization completed. Code0 therefore still needs to be launched and signed in through VS Code, then used for 3–5 concrete tasks. Record only real prompts, independent checks, and outcomes in [`CODE0_LOG.md`](./CODE0_LOG.md) before submitting.
 
 ## Known limitations
 
@@ -108,4 +108,3 @@ Code0 is part of the assessment requirements. **This implementation session did 
 - No application search, pagination, reminders, or calendar integration.
 - The browser stores the bearer token in `localStorage`; use HTTPS in production and consider an httpOnly-cookie session for a higher-security deployment.
 - The hosted service and live database still need to be configured.
-- This local Git repository has not been published: GitHub requires an authenticated sign-in before a public repository can be created and pushed.
