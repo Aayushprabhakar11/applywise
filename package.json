@@ -1,0 +1,16 @@
+{
+  "name": "applywise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack job application tracker for keeping every opportunity organized.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
