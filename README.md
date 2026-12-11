@@ -94,9 +94,9 @@ The API tests cover registration/login, invalid data, unauthenticated access, cr
 
 ## Screenshots and demo
 
-![Applywise mobile dashboard with sample applications](./screenshots/dashboard-preview.png)
+![Applywise desktop dashboard showing application totals and two entries](./screenshots/dashboard-preview.png)
 
-This screenshot was captured from the running app with a temporary in-memory database and sample entries. Follow the setup steps above to try the application locally. A hosted demo is not available yet.
+This desktop screenshot shows the dashboard with application totals and two entries. Follow the setup steps above to try the application locally. A hosted demo is not available yet.
 
 ## AI development experience — Code0
 
