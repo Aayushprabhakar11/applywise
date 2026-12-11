@@ -134,4 +134,10 @@ test('rejects invalid registration and application data', async () => {
     .set('Authorization', `Bearer ${user.body.token}`)
     .send({ company: 'Acme', role: '', status: 'Pending' });
   assert.equal(invalidApplication.status, 400);
+
+  const invalidDeadline = await request(app)
+    .post('/api/applications')
+    .set('Authorization', `Bearer ${user.body.token}`)
+    .send({ company: 'Acme', role: 'Engineer', deadline: '2025-02-30' });
+  assert.equal(invalidDeadline.status, 400);
 });

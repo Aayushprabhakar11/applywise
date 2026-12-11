@@ -2,10 +2,10 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import app from './app.js';
 
 dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env') });
 
+const { default: app } = await import('./app.js');
 const port = Number(process.env.PORT) || 5000;
 
 if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {

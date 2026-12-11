@@ -100,7 +100,13 @@ This screenshot was captured from the running app with a temporary in-memory dat
 
 ## AI development experience — Code0
 
-The public repository is [github.com/Aayushprabhakar11/applywise](https://github.com/Aayushprabhakar11/applywise). Code0 is part of the assessment requirements, but **no Code0 chat or AI-assisted coding activity has been verified for this project**, so none is claimed. The installed Code0 extension version expects Copilot CLI `1.0.123` (protocol 4); the global `@github/copilot` npm package is pinned to `1.0.123`. Its auto-update can run CLI `1.0.125` instead; setting `COPILOT_AUTO_UPDATE=false` was verified to run the pinned version. A `copilot login --device-code` attempt requested browser authorization and was stopped before authorization completed. Code0 therefore still needs to be launched and signed in through VS Code, then used for 3–5 concrete tasks. Record only real prompts, independent checks, and outcomes in [`CODE0_LOG.md`](./CODE0_LOG.md) before submitting.
+The public repository is [github.com/Aayushprabhakar11/applywise](https://github.com/Aayushprabhakar11/applywise). I used the Code0 VS Code extension (v2.3.2) with Copilot CLI for these development tasks:
+
+1. **Understand API ownership:** Asked Code0 to trace the Express request flow, JWT authentication, and application ownership scoping. I checked its explanation against the app, auth middleware, and application routes; the explanation matched the implementation.
+2. **Harden deadline validation:** Asked Code0 to review validation edge cases, including partial updates and invalid field types. I independently confirmed that JavaScript can normalize impossible calendar dates, added rejection for invalid `YYYY-MM-DD` dates and an API regression test for `2025-02-30`, then ran the backend tests (2 passed).
+3. **Verify status statistics:** Asked Code0 to trace status counts and upcoming-deadline behavior. I checked the user-scoped aggregation and its MongoDB-backed integration assertions, including the seven-day deadline count and invalid timezone-offset handling; the backend tests passed (2 passed).
+
+I reviewed the suggestions and verified the resulting behavior rather than treating generated output as proof. The [`CODE0_LOG.md`](./CODE0_LOG.md) contains the fuller prompt summaries, independent checks, and outcomes. The official npm CLI package is pinned to `1.0.123`, matching Code0 v2.3.2's expected protocol; `COPILOT_AUTO_UPDATE=false` prevents its auto-update from switching to an incompatible version.
 
 ## Known limitations
 

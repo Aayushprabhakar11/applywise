@@ -56,7 +56,14 @@ export function validateApplication(body, { partial = false } = {}) {
   if ('deadline' in body) {
     if (body.deadline === '' || body.deadline === null) {
       value.deadline = null;
-    } else if (typeof body.deadline !== 'string' || Number.isNaN(Date.parse(body.deadline))) {
+    } else if (
+      typeof body.deadline !== 'string'
+      || Number.isNaN(Date.parse(body.deadline))
+      || (
+        /^\d{4}-\d{2}-\d{2}$/.test(body.deadline)
+        && new Date(body.deadline).toISOString().slice(0, 10) !== body.deadline
+      )
+    ) {
       errors.push('Deadline must be a valid date.');
     } else {
       value.deadline = new Date(body.deadline);
