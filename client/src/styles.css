@@ -72,7 +72,10 @@ h1, h2, h3, p { margin-top: 0; }
 .filter-tab { position: relative; padding: 0; border: 0; color: #858d85; background: none; font-size: 10px; }
 .filter-tab.selected { color: var(--green); font-weight: 700; }
 .filter-tab.selected::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--green); content: ''; }
-.sort-label { color: #899189; font-size: 9px; }
+.sort-control { position: relative; color: #899189; font-size: 9px; }
+.sort-control select { padding: 6px 15px 6px 6px; border: 0; appearance: none; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.sort-control::after { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); content: '⌄'; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .application-list { padding: 0 20px; }
 .application-card { display: flex; min-height: 81px; align-items: center; gap: 13px; border-bottom: 1px solid #f0f1ee; }
 .application-card:last-child { border-bottom: 0; }
@@ -171,7 +174,7 @@ h1, h2, h3, p { margin-top: 0; }
   .toolbar { padding: 0 12px; }
   .filter-tabs { gap: 13px; }
   .filter-tab { font-size: 9px; }
-  .sort-label { display: none; }
+  .sort-control { display: none; }
   .application-list { padding: 0 12px; }
   .application-card { gap: 9px; }
   .company-avatar { flex-basis: 31px; width: 31px; height: 31px; }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from './api.js';
 
 const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
@@ -17,12 +17,31 @@ function App() {
   const [items, setItems] = useState([]);
   const [stats, setStats] = useState({ total: 0, counts: Object.fromEntries(STATUSES.map((status) => [status, 0])) });
   const [filter, setFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('updated-desc');
   const [form, setForm] = useState(initialForm);
   const [editingId, setEditingId] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+
+  const sortedItems = useMemo(() => {
+    const sorted = [...items];
+    sorted.sort((a, b) => {
+      if (sortBy === 'company-asc') return a.company.localeCompare(b.company);
+
+      if (sortBy === 'deadline-asc' || sortBy === 'deadline-desc') {
+        if (!a.deadline) return b.deadline ? 1 : 0;
+        if (!b.deadline) return -1;
+        const difference = new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+        return sortBy === 'deadline-asc' ? difference : -difference;
+      }
+
+      const difference = new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime();
+      return sortBy === 'updated-asc' ? difference : -difference;
+    });
+    return sorted;
+  }, [items, sortBy]);
 
   const loadData = useCallback(async () => {
     if (!session?.token) return;
@@ -184,13 +203,22 @@ function App() {
             <div className="filter-tabs" role="group" aria-label="Filter applications by status">
               {['All', ...STATUSES].map((status) => <button key={status} className={filter === status ? 'filter-tab selected' : 'filter-tab'} onClick={() => setFilter(status)}>{status}</button>)}
             </div>
-            <span className="sort-label">Recently updated&nbsp; ↓</span>
+            <label className="sort-control">
+              <span className="sr-only">Sort applications</span>
+              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                <option value="updated-desc">Recently updated ↓</option>
+                <option value="updated-asc">Oldest updated ↑</option>
+                <option value="deadline-asc">Deadline (soonest) ↑</option>
+                <option value="deadline-desc">Deadline (latest) ↓</option>
+                <option value="company-asc">Company (A–Z) ↑</option>
+              </select>
+            </label>
           </div>
           {loading ? <div className="empty-state"><span className="loader" /> Loading your applications…</div> : items.length === 0 ? (
             <div className="empty-state"><div className="empty-illustration">✳</div><h3>{filter === 'All' ? 'Your next opportunity starts here' : `No ${filter.toLowerCase()} applications yet`}</h3><p>{filter === 'All' ? 'Add your first application and keep your job search moving.' : 'Try another filter or update an application’s status.'}</p>{filter === 'All' && <button className="button button-outline" onClick={openCreate}>Add your first application</button>}</div>
           ) : (
             <div className="application-list">
-              {items.map((item) => <article className="application-card" key={item._id}>
+              {sortedItems.map((item) => <article className="application-card" key={item._id}>
                 <div className="company-avatar">{item.company.slice(0, 1).toUpperCase()}</div>
                 <div className="application-main"><div className="application-title"><h3>{item.company}</h3><span className={`status-badge status-${item.status.toLowerCase()}`}><i />{item.status}</span></div><p>{item.role}</p>{item.notes && <span className="application-notes">{item.notes}</span>}</div>
                 <div className="application-deadline"><span>DEADLINE</span><strong>{item.deadline ? new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(item.deadline)) : 'Not set'}</strong></div>
